@@ -1,0 +1,19 @@
+Folder map of f:\ShielaFolder\MyHub Website
+==================================================
+
+├── backend/
+│   ├── controllers/
+│   │   └── quickEntryController.js
+│   ├── Models/
+│   │   ├── Movie.js
+│   │   └── Task.js
+│   ├── package.json/
+│   │   └── .env
+│   ├── routes/
+│   │   └── quickEntryRoutes.js
+│   └── server.js
+├── MyHub_Dashboard.HTML
+├── nlp_app.py
+├── README.md
+├── script.js
+└── style.css

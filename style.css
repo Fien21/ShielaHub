@@ -1,0 +1,775 @@
+/* General Resets & Body Styling */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-gradient-start: #e0f2f7; /* Light sky blue */
+    --primary-gradient-end: #fce4ec;   /* Light pink */
+    --glass-bg-light: rgba(255, 255, 255, 0.1);
+    --glass-bg-dark: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color-dark: #333;
+    --text-color-light: #fff;
+    --accent-color: #f06292; /* A vibrant pink */
+    --shadow-light: 0 4px 30px rgba(0, 0, 0, 0.1);
+    --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.2);
+    --border-radius-large: 18px;
+    --border-radius-medium: 12px;
+    --border-radius-small: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
+    color: var(--text-color-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Hide scrollbars if content overflows initially */
+}
+
+/* Shiela's Hub App Layout */
+.shielas-hub-app { /* Renamed class */
+    display: flex;
+    width: 95vw;
+    height: 95vh;
+    max-width: 1600px;
+    max-height: 900px;
+    border-radius: var(--border-radius-large);
+    background: rgba(255, 255, 255, 0.05); /* Overall app background glass effect */
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-heavy);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Glassmorphism Card Base Style */
+.glass-card {
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-light);
+    padding: 20px;
+    position: relative;
+    overflow: hidden; /* Ensures background images/elements within card don't bleed */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    min-width: 250px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: none; /* remove right border to blend better with app background */
+    margin: 10px; /* give it some space from the overall app container */
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 20px;
+}
+
+.sidebar-header .logo-icon {
+    font-size: 2.2rem;
+    color: var(--accent-color);
+    margin-right: 15px;
+    filter: drop-shadow(0 0 5px rgba(240, 98, 146, 0.5)); /* Subtle glow */
+}
+
+.sidebar-header .app-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color-dark);
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.sidebar-nav .nav-section-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    margin: 20px 0 10px 0;
+    padding-left: 10px;
+}
+
+.sidebar-nav li {
+    margin-bottom: 10px;
+}
+
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: var(--text-color-dark);
+    font-weight: 500;
+    border-radius: var(--border-radius-small);
+    transition: all 0.2s ease-in-out;
+}
+
+.sidebar-nav .nav-link i {
+    margin-right: 15px;
+    font-size: 1.1rem;
+    color: #888;
+    transition: color 0.2s ease-in-out;
+}
+
+.sidebar-nav .nav-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-nav .nav-link.active {
+    background: linear-gradient(90deg, var(--accent-color) 0%, #ff82b2 100%);
+    color: var(--text-color-light);
+    box-shadow: 0 4px 15px rgba(240, 98, 146, 0.4);
+}
+
+.sidebar-nav .nav-link.active i {
+    color: var(--text-color-light);
+}
+
+.sidebar-nav .logout-link {
+    color: #e57373; /* Red for logout */
+}
+
+.sidebar-nav .logout-link i {
+    color: #e57373;
+}
+
+.sidebar-nav .logout-link:hover {
+    background: rgba(229, 115, 115, 0.2);
+}
+
+
+/* Main Content Wrapper */
+.main-content-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 20px;
+    overflow-y: auto; /* Allows scrolling if content exceeds height */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.main-content-wrapper::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera*/
+}
+
+/* Header Bar */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+.search-bar {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    border-radius: var(--border-radius-medium);
+    padding: 10px 15px;
+    background: var(--glass-bg-light);
+    box-shadow: var(--shadow-light);
+    max-width: 500px;
+}
+
+.search-bar i {
+    color: #888;
+    margin-right: 10px;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: var(--text-color-dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+.search-bar input::placeholder {
+    color: #aaa;
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-btn {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--border-radius-medium);
+    cursor: pointer;
+    transition: background 0.2s ease-in-out;
+}
+
+.icon-btn i {
+    font-size: 1.2rem;
+    color: var(--text-color-dark);
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Flexible columns */
+    grid-gap: 20px;
+    padding: 0 20px 20px 20px;
+    align-content: start; /* Align content to the top */
+}
+
+/* Filter Buttons */
+.filter-buttons {
+    grid-column: 1 / -1; /* Spans all columns */
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap; /* Allow buttons to wrap */
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    background: var(--glass-bg-light);
+    color: var(--text-color-dark);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    backdrop-filter: blur(8px);
+    font-family: 'Poppins', sans-serif;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.filter-btn.active {
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); /* More vibrant active color */
+    color: var(--text-color-light);
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(106, 17, 203, 0.4);
+}
+
+
+/* Card Specific Styles */
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--text-color-dark);
+    font-size: 0.95rem;
+}
+
+.card h2, .card h3, .card h4 {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card h2 { font-size: 1.8rem; }
+.card h3 { font-size: 1.4rem; }
+.card h4 { font-size: 1.1rem; }
+
+.card-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* Generic Button Style for Cards */
+.card button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: var(--border-radius-small);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Good Morning / Quick Entry Card */
+.good-morning-card {
+    grid-column: span 2; /* Spans 2 columns */
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+.good-morning-card h2 { margin-bottom: 5px; }
+.good-morning-card h3 { color: #555; font-size: 1.2rem; }
+
+.good-morning-card .floating-sphere {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    border-radius: 50%;
+    filter: blur(15px);
+    opacity: 0.7;
+    z-index: 0;
+}
+.good-morning-card .quick-entry-input {
+    display: flex;
+    width: 100%;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+}
+.good-morning-card .quick-entry-input input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 15px;
+    outline: none;
+    color: var(--text-color-dark);
+}
+.good-morning-card .quick-entry-input button {
+    background: var(--accent-color);
+    color: var(--text-color-light);
+    padding: 10px 15px;
+    border-radius: 0;
+}
+.good-morning-card .quick-entry-input button:hover {
+    background: #e91e63;
+}
+
+/* Featured Movie/Show Card */
+.featured-movie-card {
+    min-height: 250px;
+    background-size: cover;
+    background-position: center;
+    color: var(--text-color-light); /* Text over image */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end; /* Align content to the bottom */
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1; /* Ensure text is above overlay */
+}
+.featured-movie-card::before { /* Dark overlay for text readability */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+    z-index: 0;
+    border-radius: var(--border-radius-large); /* Match card border radius */
+}
+.featured-movie-card .card-content {
+    position: relative;
+    z-index: 1; /* Bring content above overlay */
+    padding: 0; /* Override default card padding */
+}
+.featured-movie-card h3 {
+    font-size: 1.7rem;
+    margin-bottom: 5px;
+}
+.featured-movie-card p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: rgba(255,255,255,0.8);
+}
+.featured-movie-card .play-btn {
+    background: var(--accent-color);
+    color: var(--text-color-light);
+    padding: 10px 20px;
+}
+.featured-movie-card .play-btn:hover {
+    background: #e91e63;
+}
+
+
+/* Upcoming Errand Card */
+.upcoming-errand-card {
+    min-height: 150px;
+}
+.upcoming-errand-card .card-tag { color: #ff5722; } /* Orange accent */
+.upcoming-errand-card h4 { margin-bottom: 5px; }
+.upcoming-errand-card p { color: #555; margin-bottom: 15px; }
+.upcoming-errand-card .errand-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+}
+.upcoming-errand-card .errand-actions span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+}
+.upcoming-errand-card .complete-btn {
+    background: #4caf50; /* Green */
+    color: var(--text-color-light);
+}
+.upcoming-errand-card .complete-btn:hover {
+    background: #43a047;
+}
+
+/* Continue Watching Card */
+.continue-watching-card {
+    display: flex;
+    flex-direction: row; /* Horizontal layout */
+    align-items: center;
+    gap: 15px;
+    min-height: 120px;
+    padding: 15px;
+}
+.continue-watching-card img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: var(--border-radius-small);
+}
+.continue-watching-card .card-content {
+    flex-grow: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.continue-watching-card h4 { margin-bottom: 3px; }
+.continue-watching-card p { font-size: 0.85rem; color: #666; margin-bottom: 10px; }
+.continue-watching-card .resume-btn {
+    background: #1e88e5; /* Blue */
+    color: var(--text-color-light);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    align-self: flex-start; /* Align button to the left */
+}
+.continue-watching-card .resume-btn:hover {
+    background: #1976d2;
+}
+
+/* My Playlists Card */
+.my-playlists-card .card-content { padding: 0; }
+.my-playlists-card .playlist-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 5px;
+}
+.my-playlists-card .playlist-item:last-of-type { border-bottom: none; margin-bottom: 0; }
+.my-playlists-card .playlist-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-small);
+    margin-right: 15px;
+    object-fit: cover;
+}
+.my-playlists-card .playlist-item span {
+    flex-grow: 1;
+    font-weight: 500;
+}
+.my-playlists-card .playlist-item i {
+    color: var(--accent-color);
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+.my-playlists-card .view-all-btn {
+    width: 100%;
+    margin-top: 15px;
+    background: rgba(0,0,0,0.05);
+    color: #555;
+}
+.my-playlists-card .view-all-btn:hover {
+    background: rgba(0,0,0,0.1);
+}
+
+/* Daily Habits Card */
+.daily-habits-card .card-content { padding: 0; }
+.daily-habits-card .habit-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.daily-habits-card .habit-item input[type="checkbox"] {
+    margin-right: 10px;
+    accent-color: var(--accent-color); /* Style checkbox */
+    width: 18px;
+    height: 18px;
+}
+.daily-habits-card .habit-item label {
+    font-weight: 500;
+    color: #444;
+    cursor: pointer;
+}
+
+/* My Reading List Card */
+.my-reading-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    min-height: 180px;
+    padding: 20px;
+}
+.my-reading-card img {
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: var(--border-radius-small);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.my-reading-card .card-content {
+    flex-grow: 1;
+    padding: 0;
+}
+.my-reading-card .card-tag { color: #673ab7; } /* Purple accent */
+.my-reading-card h4 { margin-bottom: 3px; }
+.my-reading-card p { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+.my-reading-card .progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+.my-reading-card .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #673ab7 0%, #9c27b0 100%);
+    border-radius: 4px;
+}
+.my-reading-card span { font-size: 0.85rem; color: #777; margin-bottom: 15px; display: block; }
+.my-reading-card .update-progress-btn {
+    background: #673ab7;
+    color: var(--text-color-light);
+    padding: 8px 15px;
+    font-size: 0.9rem;
+}
+.my-reading-card .update-progress-btn:hover {
+    background: #5e35b1;
+}
+
+/* Ask Shiela's Hub Chat Card */
+.ask-myhub-card { /* Class name remains, to avoid breaking styling */
+    grid-column: span 2; /* Spans 2 columns */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Align chat messages to bottom */
+    min-height: 250px;
+    padding: 20px;
+}
+.ask-myhub-card .chat-message {
+    display: flex;
+    margin-bottom: 15px;
+    align-items: flex-end;
+}
+.ask-myhub-card .chat-message.you {
+    justify-content: flex-end;
+}
+.ask-myhub-card .chat-message.sense {
+    justify-content: flex-start;
+}
+.ask-myhub-card .message-bubble {
+    padding: 10px 15px;
+    border-radius: var(--border-radius-medium);
+    max-width: 70%;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.ask-myhub-card .chat-message.you .message-bubble {
+    background: linear-gradient(45deg, #a7d9ff, #62a7ff); /* Light blue gradient */
+    color: var(--text-color-dark);
+}
+.ask-myhub-card .chat-message.sense .message-bubble {
+    background: linear-gradient(45deg, #b0f2c2, #6fe48c); /* Light green gradient */
+    color: var(--text-color-dark);
+}
+.ask-myhub-card .message-label {
+    font-size: 0.75rem;
+    color: #888;
+    margin: 0 8px;
+}
+.ask-myhub-card .chat-input-area {
+    display: flex;
+    width: 100%;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius-small);
+    overflow: hidden;
+    padding: 5px;
+}
+.ask-myhub-card .chat-input-area input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 15px;
+    outline: none;
+    color: var(--text-color-dark);
+    font-family: 'Poppins', sans-serif;
+}
+.ask-myhub-card .chat-input-area button {
+    background: transparent;
+    color: #777;
+    padding: 10px;
+    border-radius: var(--border-radius-small);
+    font-size: 1.1rem;
+}
+.ask-myhub-card .chat-input-area button:last-child {
+    background: var(--accent-color);
+    color: var(--text-color-light);
+}
+.ask-myhub-card .chat-input-area button:last-child:hover {
+    background: #e91e63;
+}
+.ask-myhub-card .chat-input-area button:not(:last-child):hover {
+    background: rgba(0,0,0,0.05);
+}
+
+
+/* Quick Link Card */
+.quick-link-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 180px;
+}
+.quick-link-card .large-icon {
+    font-size: 3rem;
+    color: #90a4ae; /* Grey blue */
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 5px rgba(144, 164, 174, 0.4));
+}
+.quick-link-card h4 { margin-bottom: 5px; }
+.quick-link-card p { font-size: 0.85rem; color: #666; margin-bottom: 20px; }
+.quick-link-card .action-btn {
+    background: #7986cb; /* Indigo */
+    color: var(--text-color-light);
+    padding: 10px 20px;
+    font-size: 0.95rem;
+}
+.quick-link-card .action-btn:hover {
+    background: #6275d0;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .shielas-hub-app { /* Renamed class */
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+    }
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        padding-right: 15px;
+    }
+    .good-morning-card,
+    .featured-movie-card,
+    .ask-myhub-card {
+        grid-column: span 1; /* Make these cards span 1 column on smaller screens */
+    }
+    .sidebar {
+        width: 200px; /* Make sidebar a bit narrower */
+        padding: 20px 15px;
+    }
+    .sidebar-header .logo-icon { font-size: 1.8rem; }
+    .sidebar-header .app-name { font-size: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+    .shielas-hub-app { /* Renamed class */
+        flex-direction: column; /* Stack sidebar and main content */
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px 10px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--glass-border);
+        margin: 0;
+        border-radius: 0;
+    }
+    .sidebar-nav {
+        display: none; /* Hide full nav on small screens, could use a hamburger menu */
+    }
+    .main-content-wrapper {
+        padding: 10px 5px;
+    }
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+    }
+    .search-bar {
+        width: 100%;
+        margin-bottom: 10px;
+        max-width: none;
+    }
+    .header-icons {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Single column layout for cards */
+        padding: 0 10px 10px 10px;
+    }
+    .good-morning-card,
+    .featured-movie-card,
+    .ask-myhub-card,
+    .continue-watching-card,
+    .my-reading-card {
+        grid-column: span 1; /* Ensure all cards span 1 column */
+        flex-direction: column; /* Stack content within cards for better fit */
+        text-align: center;
+    }
+    .continue-watching-card img,
+    .my-reading-card img {
+        margin-bottom: 15px;
+    }
+    .continue-watching-card .resume-btn,
+    .my-reading-card .update-progress-btn {
+        align-self: center;
+    }
+    .filter-buttons {
+        justify-content: center;
+    }
+}

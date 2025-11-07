@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiela's Hub - Your Personalized Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" href="https://raw.githubusercontent.com/google/material-design-icons/master/png/action/dashboard_black_24dp.png" type="image/x-icon">
+</head>
+<body>
+    <div class="shielas-hub-app"> <!-- Renamed class -->
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar glass-card">
+            <div class="sidebar-header">
+                <i class="fas fa-cubes logo-icon"></i> <!-- Placeholder for a creative logo icon -->
+                <span class="app-name">Shiela's Hub</span> <!-- Renamed app name -->
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">GENERAL</div>
+                <ul>
+                    <li><a href="#" class="nav-link active"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-list-alt"></i> My Watchlists & Lists</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-star"></i> Recommendations</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-users"></i> Shared Lists</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-plug"></i> Integrations</a></li>
+                </ul>
+                <div class="nav-section-title">OTHERS</div>
+                <ul>
+                    <li><a href="#" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-share-alt"></i> Shared with Me</a></li>
+                    <li><a href="#" class="nav-link"><i class="fas fa-bookmark"></i> Saved Items</a></li>
+                    <li><a href="#" class="nav-link logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-content-wrapper">
+            <!-- Top Header Bar -->
+            <header class="main-header">
+                <div class="search-bar glass-card">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search Shiela's movies, tasks, books..."> <!-- Renamed search placeholder -->
+                </div>
+                <div class="header-icons">
+                    <div class="icon-btn glass-card"><i class="fas fa-bell"></i></div>
+                    <div class="icon-btn glass-card"><i class="fas fa-user-circle"></i></div>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid -->
+            <main class="dashboard-grid">
+                <!-- Filter Buttons (similar to Mindfulness, Focus, Relaxation) -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Movies</button>
+                    <button class="filter-btn">Tasks</button>
+                    <button class="filter-btn">Books</button>
+                    <button class="filter-btn">Fitness</button>
+                </div>
+
+                <!-- Good Morning / Quick Entry Card -->
+                <div class="card good-morning-card glass-card">
+                    <div class="floating-sphere"></div>
+                    <h2>Good Morning Shiela,</h2> <!-- Renamed greeting -->
+                    <h3>What's your focus today?</h3>
+                    <div class="quick-entry-input">
+                        <input type="text" placeholder="e.g., 'Add movie Interstellar', 'Errand: Buy milk'">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+
+                <!-- Featured Movie/Show Card -->
+                <div class="card featured-movie-card glass-card" style="background-image: url('https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjyWw8Z1a8l3D9G.jpg');">
+                    <div class="card-content">
+                        <span class="card-tag">FEATURED</span>
+                        <h3>Interstellar</h3>
+                        <p>Christopher Nolan | Sci-Fi, Adventure | 2h 49m</p>
+                        <button class="play-btn"><i class="fas fa-play"></i> View Details</button>
+                    </div>
+                </div>
+
+                <!-- Upcoming Errand Card -->
+                <div class="card upcoming-errand-card glass-card">
+                    <div class="card-content">
+                        <span class="card-tag">URGENT</span>
+                        <h4>Upcoming Errand</h4>
+                        <p>Buy milk and bread from grocery store.</p>
+                        <div class="errand-actions">
+                            <span>Today, 3 PM</span>
+                            <button class="complete-btn"><i class="fas fa-check"></i> Done</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue Watching Card -->
+                <div class="card continue-watching-card glass-card">
+                    <img src="https://image.tmdb.org/t/p/w500/cvfQ7gN7Lq3wY0c87B7sO67tXm.jpg" alt="Show Thumbnail">
+                    <div class="card-content">
+                        <h4>Continue Watching</h4>
+                        <p>The Queen's Gambit - Ep. 4</p>
+                        <button class="resume-btn"><i class="fas fa-play"></i> Resume</button>
+                    </div>
+                </div>
+
+                <!-- My Playlists Card -->
+                <div class="card my-playlists-card glass-card">
+                    <div class="card-content">
+                        <h4>My Playlists</h4>
+                        <div class="playlist-item">
+                            <img src="https://via.placeholder.com/50/FF6B6B/FFFFFF?text=P1" alt="Playlist Cover">
+                            <span>Focus Ambient</span>
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="playlist-item">
+                            <img src="https://via.placeholder.com/50/4ECDC4/FFFFFF?text=P2" alt="Playlist Cover">
+                            <span>Workout Hits</span>
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <button class="view-all-btn">View All</button>
+                    </div>
+                </div>
+
+                <!-- Daily Habits Card -->
+                <div class="card daily-habits-card glass-card">
+                    <div class="card-content">
+                        <h4>Daily Habits</h4>
+                        <div class="habit-item">
+                            <input type="checkbox" id="habit1">
+                            <label for="habit1">Drink 8 Glasses of Water</label>
+                        </div>
+                        <div class="habit-item">
+                            <input type="checkbox" id="habit2">
+                            <label for="habit2">Meditate for 10 mins</label>
+                        </div>
+                        <div class="habit-item">
+                            <input type="checkbox" id="habit3">
+                            <label for="habit3">Read 30 mins</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Reading List Card -->
+                <div class="card my-reading-card glass-card">
+                    <img src="https://m.media-amazon.com/images/I/71Xm3z89FCL._SL1500_.jpg" alt="Book Cover">
+                    <div class="card-content">
+                        <span class="card-tag">CURRENTLY READING</span>
+                        <h4>Dune</h4>
+                        <p>Frank Herbert</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 65%;"></div>
+                        </div>
+                        <span>65% Complete</span>
+                        <button class="update-progress-btn">Update Progress</button>
+                    </div>
+                </div>
+
+                <!-- Ask Shiela's Hub Chat Card -->
+                <div class="card ask-myhub-card glass-card"> <!-- Class name remains, content changes -->
+                    <div class="chat-message you">
+                        <div class="message-bubble">Hi, what's a good sci-fi movie I haven't seen?</div>
+                        <span class="message-label">You</span>
+                    </div>
+                    <div class="chat-message sense">
+                        <div class="message-bubble">Based on your watch history, you might enjoy "Arrival" or "Ex Machina." Both are critically acclaimed sci-fi thrillers.</div>
+                        <span class="message-label">Shiela's Hub</span> <!-- Renamed label -->
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" placeholder="Ask Shiela's Hub..."> <!-- Renamed placeholder -->
+                        <button><i class="fas fa-microphone"></i></button>
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+
+                <!-- Quick Link Card (e.g., Open Gaming Dashboard) -->
+                <div class="card quick-link-card glass-card">
+                    <div class="card-content">
+                        <i class="fas fa-gamepad large-icon"></i>
+                        <h4>Open Gaming Dashboard</h4>
+                        <p>View stats, friends, and new releases.</p>
+                        <button class="action-btn">Go Now</button>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
